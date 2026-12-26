@@ -1,0 +1,8 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# macOS & editor files
+.DS_Store
+*.local
+edit.rtf

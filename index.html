@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leica Q3 43 — 3D 互動鑑賞 | Leica Wetzlar</title>
+    <meta
+      name="description"
+      content="以 Three.js 打造的 Leica Q3 43 3D 互動介紹網站，深入探索 60MP 全片幅感光元件、APO-Summicron 43mm f/2 ASPH. 鏡頭與德國威茲勒精密工藝。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="webgl-container" aria-label="Leica 3D 互動模型視窗"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="header-brand">
+        <span class="leica-dot" aria-hidden="true"></span>
+        <span class="brand-wordmark">LEICA</span>
+        <span class="brand-divider" aria-hidden="true">/</span>
+        <span class="active-model-badge" id="active-brand-model">Leica Q3 43</span>
+      </div>
+
+      <nav class="header-nav" aria-label="頁面導覽">
+        <a href="#chapter-optics" class="nav-link" data-scroll-target="chapter-optics">光學</a>
+        <a href="#chapter-sensor" class="nav-link" data-scroll-target="chapter-sensor">感光與錄影</a>
+        <a href="#chapter-craft" class="nav-link" data-scroll-target="chapter-craft">工藝操控</a>
+        <a href="#chapter-studio" class="nav-link" data-scroll-target="chapter-studio">360° 檢視台</a>
+        <a href="#chapter-specs" class="nav-link" data-scroll-target="chapter-specs">完整規格</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn-outline" id="btn-open-gallery">實機六視角</button>
+        <button type="button" class="btn-accent" id="btn-jump-studio">3D 自由檢視</button>
+        <div class="camera-switcher" id="model-selector"></div>
+      </div>
+    </header>
+
+    <main id="app-root"></main>
+
+    <!-- Six-Angle Studio Photo Gallery Lightbox -->
+    <div class="gallery-modal" id="gallery-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="實機六視角棚拍鑑賞">
+      <div class="gallery-backdrop" id="gallery-backdrop"></div>
+      <div class="gallery-dialog">
+        <div class="gallery-header">
+          <div>
+            <span class="eyebrow">STUDIO PHOTOGRAPHY</span>
+            <h3 id="gallery-title">Leica Q3 43 實機六視角</h3>
+          </div>
+          <button type="button" class="icon-close" id="gallery-close" aria-label="關閉圖庫">✕</button>
+        </div>
+        <div class="gallery-stage">
+          <button type="button" class="gallery-nav prev" id="gallery-prev" aria-label="上一視角">‹</button>
+          <figure class="gallery-figure">
+            <img id="gallery-main-img" src="" alt="" />
+            <figcaption id="gallery-caption"></figcaption>
+          </figure>
+          <button type="button" class="gallery-nav next" id="gallery-next" aria-label="下一視角">›</button>
+        </div>
+        <div class="gallery-thumbs" id="gallery-thumbs"></div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
